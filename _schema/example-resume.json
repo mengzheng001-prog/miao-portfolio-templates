@@ -1,0 +1,112 @@
+{
+  "$schema": "./resume.schema.json",
+  "_comment": "示例 resume.json —— 给 Claude 看哪些字段长什么样，方便从 PDF 抽出来后对齐",
+  "basics": {
+    "name": "张三",
+    "tagline": "AI 产品经理 · 从城乡规划到 ToB AI 产品的跨界转型",
+    "headline": "用空间和城市背景理解复杂场景、角色关系与系统约束",
+    "email": "zhangsan@example.com",
+    "phone": "+86 138 0000 0000",
+    "location": "北京",
+    "summary": "5 年产品经理经验，主导过两个 ToB AI 产品 0-1 立项。擅长把不可测的业务问题拆解为可验收的 AI 能力边界，强 RAG / 多 Agent / HITL 产品设计经验。",
+    "labels": ["AI 产品", "B 端", "G 端", "RAG", "Multi-Agent"],
+    "links": [
+      { "label": "GitHub", "url": "https://github.com/example" },
+      { "label": "Resume PDF", "url": "./assets/resume.pdf" }
+    ]
+  },
+  "experience": [
+    {
+      "company": "某科技建设有限公司",
+      "title": "AI 产品经理",
+      "period": "2023.08 — 至今",
+      "companyDesc": "承担工程建设、技术服务和智能装备研发三大板块，目前正引入 AI 推动业务智慧化升级。",
+      "tasks": [
+        "主导 AI 产品 0-1 立项，独立完成业务痛点调研、用户拆解、竞品分析、产品定位、BRD/PRD、原型设计与验收指标设计。",
+        "围绕投标响应、方案知识库、AI 客服和工单闭环场景，定义 AI 能力边界、核心业务流程、人工确认节点、异常降级规则和交付验收口径。",
+        "协同算法、研发、设计、业务和交付团队拆解版本，明确页面交互、接口需求、状态流、埋点、风险边界和回归测试场景。"
+      ],
+      "achievement": "主导完成「智慧建筑方案知识协同平台」与「企业级 AI 服务运营平台」两个 AI 产品方案；前者试点投标响应周期下降约 36%、确定性收益 119-235 万 / 年；后者商业综合体 / 景区基准 ROI 1.4-2.4x。"
+    },
+    {
+      "company": "某省建筑设计研究院",
+      "title": "城乡规划师",
+      "period": "2022.07 — 2023.08",
+      "companyDesc": "新中国第一批大型综合勘察设计单位之一，长期从事建筑设计与科技研发等技术服务。",
+      "tasks": [
+        "参与城乡规划、乡村振兴与文旅空间项目交付，负责基地踏勘、用户与产业调研、政策与竞品案例分析、规划策略、图文方案与汇报材料输出。",
+        "协同建筑、景观、交通、市政等多专业团队推进方案评审与落地。"
+      ],
+      "achievement": "完成线性规划方案 7 项、健身公园方案 5 项（落地 2 项）；引入 GPT、Stable Diffusion 等工具提升方案表达效率。"
+    }
+  ],
+  "projects": {
+    "core": [
+      {
+        "name": "智慧建筑方案知识协同平台",
+        "tag": "B 端项目",
+        "desc": "面向 ToB 建筑投标场景的多 Agent 知识协同平台。RAG + 多 Agent + 项目黑板 + 9 类 HITL + 版本树，把分散在 PDF / 案例 / 规范的知识结构化为可检索可复用的资产，投标响应周期从 5 天压到 3.2 天。",
+        "detailUrl": "project1.html",
+        "modules": "RAG 知识库 · 多 Agent 调度 · 项目黑板 · 9 类 HITL · 版本树",
+        "metrics": [
+          "投标响应周期 -36%",
+          "复用率 25% → 62%",
+          "确定性收益 119-235 万 / 年"
+        ]
+      },
+      {
+        "name": "企业级 AI 服务运营平台",
+        "tag": "B 端项目",
+        "desc": "1+7+1 架构（主控编排 + 7 类专业能力节点 + 治理层），含 RuleGate + HITL + DecisionLog 治理四件套。6 个商业 SKU 覆盖工单基础版到集团私有化版。",
+        "detailUrl": "project2.html",
+        "modules": "1+7+1 架构 · RuleGate · HITL · DecisionLog · 6 SKU",
+        "metrics": [
+          "商业综合体 ROI 1.4-2.4x",
+          "AI 净 ROI ≥1.3x",
+          "回本 6-12 个月"
+        ]
+      }
+    ],
+    "other": [
+      {
+        "name": "城市文旅调度治理协议",
+        "tag": "G 端项目",
+        "desc": "按权限分区把 AI 在城市文旅调度场景里的可做范围拆成红区禁触 / 黄区人审 / 绿区自治，配合三权分立责任链 + 不可变 DecisionLog。",
+        "detailUrl": "project3.html",
+        "modules": "红黄绿权限分级 · 三权分立责任链 · 不可变决策日志"
+      }
+    ],
+    "personal": [
+      {
+        "name": "CatCare 宠物医疗档案",
+        "tag": "React + TS · Electron · AI 解析",
+        "desc": "把纸质 / PDF 诊疗报告自动结构化为可追溯的医疗档案。三级解析路由：PDF.js + DeepSeek 文本型，PaddleOCR + DeepSeek 扫描件，豆包视觉兜底。打包成 Windows / Linux 桌面 app。",
+        "githubUrl": "https://github.com/example/catcare",
+        "stack": "React 19 · TS · Vite · Express · Electron · DeepSeek · Recharts",
+        "painPoint": "猫家长在多家医院的检查报告散落、复诊时翻不到历史指标"
+      }
+    ]
+  },
+  "education": [
+    {
+      "school": "某大学",
+      "degree": "硕士 · 风景园林",
+      "period": "2019.09 — 2022.06",
+      "desc": "GPA 3.7 / 4.0；研究方向：城市公共空间智能化"
+    }
+  ],
+  "skills": [
+    {
+      "category": "AI 产品设计",
+      "items": ["BRD/PRD", "用户拆解", "AI 能力边界", "HITL 节点设计", "异常降级规则"]
+    },
+    {
+      "category": "AI 技术认知",
+      "items": ["RAG", "Multi-Agent", "Function Calling", "MCP", "ReAct", "CoT"]
+    },
+    {
+      "category": "工具与原型",
+      "items": ["Figma", "Mermaid", "Claude Code", "Cursor", "Notion"]
+    }
+  ]
+}

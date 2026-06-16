@@ -1,0 +1,170 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Resume",
+  "description": "通用简历数据契约。所有模板从这个 schema 取数填充。从 PDF 解析出来的内容会先 normalize 成这个结构，再喂给模板。",
+  "type": "object",
+  "required": ["basics", "experience"],
+  "properties": {
+    "basics": {
+      "type": "object",
+      "description": "个人基础信息（hero 区 + footer 联系方式）",
+      "required": ["name", "tagline"],
+      "properties": {
+        "name": { "type": "string", "description": "姓名，如「张三」或「Yuya Jia」" },
+        "tagline": { "type": "string", "description": "一句话定位，如「AI 产品经理 · 从城乡规划到 ToB AI 产品的跨界转型」" },
+        "headline": { "type": "string", "description": "Hero 区主标题文案，可选；默认用 tagline" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "location": { "type": "string", "description": "如「北京 / 广州」" },
+        "avatar": { "type": "string", "description": "头像 URL（绝对路径 / 相对 assets/）；可选" },
+        "summary": { "type": "string", "description": "段落级自我介绍，60-150 字" },
+        "labels": {
+          "type": "array",
+          "description": "关键标签 chips，如 [\"AI 产品\", \"B 端\", \"G 端\"]，3-6 个最好",
+          "items": { "type": "string" }
+        },
+        "links": {
+          "type": "array",
+          "description": "外部链接（GitHub / LinkedIn / 个人 blog / 简历 PDF）",
+          "items": {
+            "type": "object",
+            "required": ["label", "url"],
+            "properties": {
+              "label": { "type": "string", "description": "如「GitHub」「Resume PDF」" },
+              "url": { "type": "string", "format": "uri" }
+            }
+          }
+        }
+      }
+    },
+    "experience": {
+      "type": "array",
+      "description": "工作经历，新到旧排序",
+      "items": {
+        "type": "object",
+        "required": ["company", "title", "period"],
+        "properties": {
+          "company": { "type": "string", "description": "公司名" },
+          "title": { "type": "string", "description": "职位" },
+          "period": { "type": "string", "description": "时间区间，如「2023.08 — 至今」或「2022.07 — 2023.08」" },
+          "companyDesc": { "type": "string", "description": "公司一句话描述（什么业务、规模）；可选" },
+          "tasks": {
+            "type": "array",
+            "description": "职责清单，2-5 条，每条 30-100 字",
+            "items": { "type": "string" }
+          },
+          "achievement": { "type": "string", "description": "业绩成果总结（含可量化数据），可选" }
+        }
+      }
+    },
+    "projects": {
+      "type": "object",
+      "description": "项目分 3 类：核心代表性项目、参与的其他项目、独立开源项目。可选——只有某一类时其它留空数组",
+      "properties": {
+        "core": {
+          "type": "array",
+          "description": "核心代表性项目（每张卡有详细 metrics，模板里常带跳子页链接）",
+          "items": { "$ref": "#/definitions/coreProject" }
+        },
+        "other": {
+          "type": "array",
+          "description": "参与过的项目模块（横排滑动卡片，简短描述）",
+          "items": { "$ref": "#/definitions/sideProject" }
+        },
+        "personal": {
+          "type": "array",
+          "description": "独立开发的小工具 / 开源项目（卡片直跳 GitHub repo）",
+          "items": { "$ref": "#/definitions/personalProject" }
+        }
+      }
+    },
+    "education": {
+      "type": "array",
+      "description": "教育经历，新到旧",
+      "items": {
+        "type": "object",
+        "required": ["school", "degree", "period"],
+        "properties": {
+          "school": { "type": "string" },
+          "degree": { "type": "string", "description": "学位 + 专业，如「硕士 · 风景园林」" },
+          "period": { "type": "string" },
+          "desc": { "type": "string", "description": "GPA / 主修课 / 论文方向等；可选" }
+        }
+      }
+    },
+    "skills": {
+      "type": "array",
+      "description": "技能分组（可选），每组 1 个标题 + 若干 chips",
+      "items": {
+        "type": "object",
+        "required": ["category", "items"],
+        "properties": {
+          "category": { "type": "string", "description": "如「AI 产品设计」「Prompt / RAG / Agent」「分析与原型」" },
+          "items": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "methodology": {
+      "type": "object",
+      "description": "AI 产品设计方法论 / 工作哲学（可选）；如果模板有这个 section 才用",
+      "properties": {
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "pillars": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["title", "desc"],
+            "properties": {
+              "title": { "type": "string" },
+              "desc": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "coreProject": {
+      "type": "object",
+      "required": ["name", "tag", "desc"],
+      "properties": {
+        "name": { "type": "string", "description": "项目名" },
+        "tag": { "type": "string", "description": "项目类型标签，如「B 端项目」「G 端项目」" },
+        "desc": { "type": "string", "description": "100-200 字描述项目核心做法和价值" },
+        "coverImage": { "type": "string", "description": "封面图 URL；可选" },
+        "detailUrl": { "type": "string", "description": "项目详情子页 URL，如 archiai.html；如不写就让卡片不跳" },
+        "modules": { "type": "string", "description": "核心模块（用 · 分隔的字符串）" },
+        "metrics": {
+          "type": "array",
+          "description": "可量化数据（如「试点周期 -36%」「Top-3 召回 82%」），3-6 个",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "sideProject": {
+      "type": "object",
+      "required": ["name", "tag", "desc"],
+      "properties": {
+        "name": { "type": "string" },
+        "tag": { "type": "string", "description": "如「B+G 项目」「B2C 项目」" },
+        "desc": { "type": "string", "description": "80-130 字" },
+        "coverImage": { "type": "string" },
+        "detailUrl": { "type": "string" },
+        "modules": { "type": "string" }
+      }
+    },
+    "personalProject": {
+      "type": "object",
+      "required": ["name", "tag", "desc", "githubUrl"],
+      "properties": {
+        "name": { "type": "string" },
+        "tag": { "type": "string", "description": "技术栈速览，如「Python · 桌面工具 · 音频」" },
+        "desc": { "type": "string", "description": "80-130 字" },
+        "githubUrl": { "type": "string", "format": "uri", "description": "GitHub repo URL，整张卡的点击目标" },
+        "stack": { "type": "string", "description": "完整技术栈" },
+        "painPoint": { "type": "string", "description": "解决的痛点 / 适用场景" }
+      }
+    }
+  }
+}
